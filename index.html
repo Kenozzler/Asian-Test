@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exact Practice</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell" id="app">
+      <section class="setup-view" id="setupView" aria-labelledby="setupTitle">
+        <div class="brand-panel">
+          <p class="eyebrow">Adaptive math practice</p>
+          <h1 id="setupTitle">Exact Practice</h1>
+          <p class="lede">Choose the subject, pick the level, then prove you understand the work. Answers alone are not enough.</p>
+          <div class="principles" aria-label="Learning priorities">
+            <span>Adaptive levels</span>
+            <span>Mistake diagnosis</span>
+            <span>Step-by-step review</span>
+          </div>
+        </div>
+
+        <form class="setup-card" id="setupForm">
+          <div class="field">
+            <label for="subject">Math subject</label>
+            <select id="subject" name="subject">
+              <option>Pre-Algebra</option>
+              <option>Algebra</option>
+              <option>Geometry</option>
+              <option>Trigonometry</option>
+              <option>Calculus</option>
+              <option>Statistics</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="difficulty">Starting difficulty <strong id="difficultyValue">7</strong></label>
+            <input id="difficulty" name="difficulty" type="range" min="1" max="15" value="7">
+            <div class="range-scale" aria-hidden="true">
+              <span>1</span>
+              <span>8</span>
+              <span>15</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="theme">Visual theme</label>
+            <select id="theme" name="theme">
+              <option value="focus">Focus</option>
+              <option value="graph">Graph Paper</option>
+              <option value="contrast">High Contrast</option>
+            </select>
+          </div>
+
+          <label class="toggle-row">
+            <span>Show difficulty during quiz</span>
+            <input id="showDifficulty" type="checkbox" checked>
+          </label>
+
+          <button class="primary-action" type="submit">Start quiz</button>
+        </form>
+      </section>
+
+      <section class="quiz-view hidden" id="quizView" aria-live="polite">
+        <header class="quiz-header">
+          <div>
+            <p class="eyebrow" id="quizSubject">Algebra</p>
+            <h2 id="questionNumber">Question 1</h2>
+          </div>
+          <div class="stat-row">
+            <span class="stat" id="difficultyBadge">Level 7</span>
+            <span class="stat" id="timer">00:00</span>
+          </div>
+        </header>
+
+        <div class="quiz-grid">
+          <article class="question-card">
+            <div class="topic-line">
+              <span id="topicTag">Linear equations</span>
+              <span id="questionType">Free response</span>
+            </div>
+            <h3 id="questionPrompt"></h3>
+            <div id="answerArea" class="answer-area"></div>
+            <p class="input-error" id="inputError" role="alert"></p>
+            <div class="actions">
+              <button class="primary-action" id="submitAnswer" type="button">Submit answer</button>
+              <button class="secondary-action" id="skipQuestion" type="button">Skip</button>
+            </div>
+          </article>
+
+          <aside class="workbench" aria-label="Workspace tools">
+            <section class="tool-card">
+              <div class="tool-title">
+                <h3>Calculator</h3>
+                <button class="small-button" id="clearCalc" type="button">Clear</button>
+              </div>
+              <input id="calcDisplay" class="calc-display" readonly aria-label="Calculator display">
+              <div class="calc-grid" id="calcGrid"></div>
+            </section>
+
+            <section class="tool-card scratch-card">
+              <div class="tool-title">
+                <h3>Scratch paper</h3>
+                <button class="small-button" id="clearScratch" type="button">Clear</button>
+              </div>
+              <div class="scratch-surface" aria-label="Drawable graph paper scratch area">
+                <canvas id="scratchPaper" width="640" height="520"></canvas>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="feedback-panel hidden" id="feedbackPanel">
+          <div class="feedback-heading">
+            <h3 id="feedbackTitle"></h3>
+            <span id="feedbackStatus"></span>
+          </div>
+          <p id="feedbackSummary"></p>
+          <ol id="feedbackSteps"></ol>
+          <div class="actions">
+            <button class="primary-action" id="nextQuestion" type="button">Next question</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="results-view hidden" id="resultsView" aria-labelledby="resultsTitle">
+        <header class="results-header">
+          <p class="eyebrow">Results</p>
+          <h2 id="resultsTitle">Work inspected.</h2>
+          <p id="resultsVerdict"></p>
+        </header>
+        <div class="results-grid">
+          <article class="result-card">
+            <span>Score</span>
+            <strong id="scoreValue">0 / 0</strong>
+          </article>
+          <article class="result-card">
+            <span>Accuracy</span>
+            <strong id="accuracyValue">0%</strong>
+          </article>
+          <article class="result-card">
+            <span>Time</span>
+            <strong id="timeValue">00:00</strong>
+          </article>
+        </div>
+        <div class="analysis-grid">
+          <article class="analysis-card">
+            <h3>Strongest topics</h3>
+            <ul id="strongTopics"></ul>
+          </article>
+          <article class="analysis-card">
+            <h3>Weakest topics</h3>
+            <ul id="weakTopics"></ul>
+          </article>
+          <article class="analysis-card recommendations">
+            <h3>Study recommendations</h3>
+            <div id="recommendations"></div>
+          </article>
+        </div>
+        <div class="actions">
+          <button class="primary-action" id="restartQuiz" type="button">Start another quiz</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
